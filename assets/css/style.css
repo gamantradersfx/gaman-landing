@@ -1722,3 +1722,20 @@ html.intro-on, body.intro-on{overflow:hidden}
   .vsl__play{width:62px;height:62px;border-radius:var(--r-s)}
   .vsl__play svg{width:22px;height:22px}
 }
+
+/* ---- barra de arriba en movil ----------------------------------------
+   El `margin-left:auto` que empuja a la derecha estaba en los enlaces, y
+   en movil los enlaces se ocultan: el boton se quedaba pegado al logo,
+   pareciendo centrado. Se lo doy al boton. */
+@media (max-width:620px){
+  .nav .btn{margin-left:auto}
+}
+
+/* ---- el play, mas pequeno --------------------------------------------
+   Tapaba la cara de la miniatura. */
+.vsl__play{width:54px;height:54px;border-radius:11px}
+.vsl__play svg{width:19px;height:19px;margin-left:2px}
+@media (max-width:620px){
+  .vsl__play{width:44px;height:44px;border-radius:9px}
+  .vsl__play svg{width:16px;height:16px}
+}
