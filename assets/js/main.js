@@ -7,16 +7,31 @@ const GAMAN = {
   cierrePreventa: new Date(2027, 0, 31, 23, 59),
 
   edicion:        "I",
-  fechaInicio:    "[FECHA]",
+  fechaInicio:    "1 de febrero",
   // Las tres formas de pago. El total es el mismo en las tres.
   pagos: [
     { op: "Pago único", cifra: "800 €",   nota: "Un solo cargo al confirmar la plaza." },
     { op: "2 plazos",   cifra: "2 × 400 €", nota: "400 € al confirmar y 400 € al mes siguiente." },
     { op: "4 plazos",   cifra: "4 × 200 €", nota: "200 € al confirmar y 200 € cada mes, tres meses más." }
   ],
-  // Linea pequena bajo el titular. Que cuadre con la ultima opcion de `pagos`.
+  // ¿Se ensena el precio? Ponlo en true cuando lo tengais decidido y vuelve
+  // todo: la cifra grande, el selector de plazos y la linea bajo el titular.
+  // En false se esconde, sin borrar nada.
+  mostrarPrecio:  false,
+
+  // Linea pequena bajo el titular. Con mostrarPrecio en false se usa la de abajo.
   desde:          "Desde 200 € al mes en 4 cuotas",
-  plazas:         "[N]",
+  desdeSinPrecio: "Con opción de pagar a plazos",
+  // Texto, no numero: cambialo a "Quedan 8 plazas" si algun dia lo quereis decir.
+  plazas:         "Plazas limitadas",
+
+  // EL VIDEO DE LA PORTADA (VSL)
+  // Pega aqui el identificador del video de YouTube: es lo que va despues
+  // de "v=" en la direccion. Ejemplo, si la direccion es
+  //   https://www.youtube.com/watch?v=aB3dEf7GhIj
+  // aqui pones:  "aB3dEf7GhIj"
+  // Dejalo vacio ("") y el video no aparece.
+  video:          "gzN_ECR3gik",
 
   // DONDE LLEGAN LAS RESERVAS
   //   "netlify" (por defecto) — las recoge Netlify. No hay que tocar nada:
@@ -36,7 +51,7 @@ const reduced = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 const put = (sel, val) => qa(sel).forEach(el => { el.textContent = val; });
 put("[data-edicion]",         GAMAN.edicion);
 put("[data-inicio]",          GAMAN.fechaInicio);
-put("[data-desde]",          GAMAN.desde);
+put("[data-desde]",          GAMAN.mostrarPrecio ? GAMAN.desde : GAMAN.desdeSinPrecio);
 put("[data-plazas]",          GAMAN.plazas);
 q("#year").textContent = new Date().getFullYear();
 
@@ -421,9 +436,45 @@ form.addEventListener("submit", async (ev) => {
   setTimeout(rematar, 9000);
 })();
 
+/* ---- el video de la portada ------------------------------------------
+   Hasta que alguien pulsa play, aqui no hay nada de YouTube: solo un
+   marco nuestro. Al pulsar, se mete el reproductor y arranca solo.
+   Se usa youtube-nocookie.com, que es el dominio sin seguimiento. */
+(() => {
+  const caja = q("[data-vsl]");
+  if (!caja) return;
+
+  const id = (GAMAN.video || "").trim();
+  if (!id) return;                       /* sin video, el hueco no aparece */
+
+  caja.hidden = false;
+
+  const boton = q("[data-vsl-play]", caja);
+  boton.addEventListener("click", () => {
+    const marco = document.createElement("iframe");
+    marco.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) +
+                "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    marco.title = "Vídeo de GAMAN";
+    marco.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; web-share";
+    marco.allowFullscreen = true;
+    marco.referrerPolicy = "strict-origin-when-cross-origin";
+    boton.replaceWith(marco);
+  }, { once: true });
+})();
+
+/* ---- precio escondido -------------------------------------------------
+   Con mostrarPrecio en false se tapan la cifra grande y el selector de
+   plazos, y en su sitio aparece una linea diciendo que se puede pagar a
+   plazos. No se borra nada: en cuanto lo pongas en true, vuelve todo. */
+if (!GAMAN.mostrarPrecio) {
+  qa(".pack__price, .pago").forEach(el => { el.hidden = true; });
+  qa("[data-sinprecio]").forEach(el => { el.hidden = false; });
+}
+
 /* ---- selector de forma de pago ---------------------------------------
    Mismo total en las tres; solo cambia en cuantas veces se cobra.       */
 (() => {
+  if (!GAMAN.mostrarPrecio) return;      /* escondido: nada que mover */
   const rango = q('[data-pago="rango"]');
   if (!rango) return;
 

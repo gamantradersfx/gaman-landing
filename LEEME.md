@@ -76,6 +76,37 @@ robots: esta fuera de pantalla y una persona no puede verlo ni rellenarlo,
 asi que si llega con algo dentro, Netlify descarta ese envio como spam. No lo
 quites.
 
+## El video de la portada (VSL)
+
+Esta en YouTube y se cambia en una linea: `video` en `assets/js/main.js`.
+Se pone el identificador, que es lo que va despues de `v=` en la direccion
+de YouTube. Si en `https://youtu.be/gzN_ECR3gik`, el identificador es
+`gzN_ECR3gik`.
+
+Dejandolo vacio (`""`) el video desaparece de la portada.
+
+**YouTube no carga hasta que alguien pulsa play.** Hasta entonces solo se ve
+un marco nuestro y Google no recibe nada. Esto se hizo asi por dos motivos:
+la portada abre rapido, y quien solo pasa por la web no recibe cookies de
+Google. Por eso la politica de cookies puede decir la verdad.
+
+Si algun dia se cambia por un video incrustado a la manera normal, hay que
+actualizar la politica de cookies: pasaria a poner cookies de Google a todo
+el que entre, sin preguntar.
+
+## El precio, escondido
+
+Ahora mismo la web no ensena precio. Lo controla `mostrarPrecio` en
+`assets/js/main.js`:
+
+- `false` (ahora) — se esconden la cifra grande y el selector de plazos, y en
+  su sitio sale una linea diciendo que se puede pagar a plazos. Bajo el
+  titular pone `desdeSinPrecio`.
+- `true` — vuelve todo: la cifra, las tres formas de pago y la linea `desde`.
+
+No se ha borrado nada. Cuando tengais el precio decidido, cambiais esa
+palabra y repasais que `pagos` y `desde` digan las cifras correctas.
+
 ## Publicar cambios
 
 La carpeta es un repositorio de git conectado a Netlify. Cada vez que subes

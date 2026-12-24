@@ -1593,3 +1593,77 @@ html.intro-on, body.intro-on{overflow:hidden}
   .e404{min-height:66vh}
   .e404__p{font-size:13.5px;margin-bottom:28px}
 }
+
+/* la linea que ocupa el sitio del precio mientras no lo haya */
+.pack__plazos{margin:0 0 30px;padding:15px 18px;
+  border:1px solid var(--stroke);border-radius:var(--r-m);
+  background:rgba(241,249,255,.03);
+  font-size:12.5px;line-height:1.6;color:var(--t-2)}
+@media (max-width:620px){
+  .pack__plazos{font-size:12.5px;padding:14px 15px;margin-bottom:24px}
+}
+
+/* =================================================================
+   VSL — el video de la portada
+   El marco es nuestro. El reproductor de YouTube solo entra cuando
+   alguien pulsa play, y entonces sustituye al marco entero.
+   ================================================================= */
+.vsl{width:min(720px,100%);margin:34px auto 0}
+
+.vsl__frame{position:relative;display:block;width:100%;aspect-ratio:16/9;
+  border:1px solid var(--stroke-2);border-radius:var(--r-xl);
+  background:linear-gradient(165deg,rgba(22,24,27,.9),rgba(10,11,12,.86));
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(241,249,255,.07);
+  cursor:pointer;overflow:hidden;
+  transition:border-color .45s var(--ease),box-shadow .45s var(--ease),
+             transform .45s var(--ease)}
+.vsl__frame:hover{border-color:rgba(241,249,255,.4);transform:translateY(-3px);
+  box-shadow:0 38px 90px rgba(0,0,0,.62),inset 0 1px 0 rgba(241,249,255,.1)}
+.vsl__frame:focus-visible{outline:1px solid var(--stroke-2);outline-offset:3px}
+
+/* el resplandor de detras del boton */
+.vsl__glow{position:absolute;inset:0;
+  background:radial-gradient(60% 70% at 50% 48%,rgba(120,140,160,.22),transparent 70%);
+  opacity:.75;transition:opacity .45s var(--ease)}
+.vsl__frame:hover .vsl__glow{opacity:1}
+
+/* la marca, muy tenue, de fondo */
+.vsl__mark{position:absolute;left:50%;top:50%;translate:-50% -50%;
+  font-family:var(--f);font-size:clamp(46px,9vw,104px);letter-spacing:.02em;
+  color:rgba(241,249,255,.045);pointer-events:none;white-space:nowrap}
+
+.vsl__play{position:absolute;left:50%;top:50%;translate:-50% -50%;
+  display:grid;place-items:center;width:74px;height:74px;border-radius:50%;
+  background:linear-gradient(180deg,#f6fafe,#cdd6df);color:#11161b;
+  box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 0 1px rgba(241,249,255,.25),
+             0 0 44px rgba(190,210,230,.3);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.vsl__play svg{width:28px;height:28px;margin-left:3px}
+.vsl__frame:hover .vsl__play{transform:translate(-50%,-50%) scale(1.07);
+  box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(241,249,255,.4),
+             0 0 60px rgba(190,210,230,.42)}
+/* el translate del hover reemplaza al del centrado: hay que repetirlo */
+.vsl__frame:hover .vsl__play{left:50%;top:50%;translate:none}
+
+.vsl__lbl{position:absolute;left:0;right:0;bottom:22px;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--t-3);transition:color .45s var(--ease)}
+.vsl__frame:hover .vsl__lbl{color:var(--t-2)}
+
+/* una vez pulsado, el iframe ocupa el marco */
+.vsl__frame iframe,.vsl iframe{display:block;width:100%;aspect-ratio:16/9;
+  border:0;border-radius:var(--r-xl)}
+
+@media (max-width:620px){
+  .vsl{margin-top:26px}
+  .vsl__frame{border-radius:var(--r-l)}
+  .vsl__play{width:60px;height:60px}
+  .vsl__play svg{width:23px;height:23px}
+  .vsl__lbl{bottom:16px;font-size:9.5px}
+  .vsl iframe{border-radius:var(--r-l)}
+}
+@media (prefers-reduced-motion:reduce){
+  .vsl__frame,.vsl__play,.vsl__glow,.vsl__lbl{transition:none}
+  .vsl__frame:hover{transform:none}
+}

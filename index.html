@@ -126,6 +126,20 @@
       <strong>dos traders encima de tu operativa</strong> mientras lo montas.
     </p>
 
+    <!-- El VSL. YouTube no se carga hasta que alguien pulsa play: asi la
+         portada abre rapido y no se manda nada a Google de quien solo pasa. -->
+    <div class="vsl reveal" data-d="3" data-vsl hidden>
+      <button type="button" class="vsl__frame" data-vsl-play
+              aria-label="Reproducir el vídeo">
+        <span class="vsl__glow" aria-hidden="true"></span>
+        <span class="vsl__mark" aria-hidden="true">GAMAN</span>
+        <span class="vsl__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>
+        </span>
+        <span class="vsl__lbl">Ver el vídeo</span>
+      </button>
+    </div>
+
     <div class="hero__cta reveal" data-d="3">
       <a href="#reserva" class="btn btn--primary btn--lg">Reservar mi plaza</a>
       <a href="#problema" class="btn btn--ghost btn--lg">Ver cómo funciona</a>
@@ -472,6 +486,10 @@
         </div>
       </div>
 
+      <!-- se ve solo mientras mostrarPrecio sea false -->
+      <p class="pack__plazos" data-sinprecio hidden>Pago único o a plazos, sin recargo.
+        Lo vemos en la llamada.</p>
+
       <ul class="goods">
         <li class="good">
           <span class="good__ic" aria-hidden="true">
@@ -594,7 +612,7 @@
 
         <p class="booking__legal">
           Reservar no es pagar. Te escribimos para confirmar la plaza y darte los siguientes pasos.
-          Quedan <b data-plazas>[N]</b> plazas en esta edición.
+          <b data-plazas>Plazas limitadas</b> en esta edición.
         </p>
         <p class="form__ok" id="formOk" hidden>Reserva recibida. Te escribimos en breve.</p>
       </form>
