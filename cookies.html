@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de cookies — GAMAN</title>
+<meta name="description" content="Qué guarda esta web en tu navegador y cómo cambiar tu decisión.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg__nebula"></div>
+  <div class="bg__grain"></div>
+</div>
+
+<!-- is-ready: en estas paginas no hay animacion de entrada que la encienda -->
+<header class="nav is-ready is-stuck">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="index.html"><img src="assets/img/logo-gaman.png" alt="GAMAN"></a>
+    <a href="index.html#reserva" class="btn btn--primary btn--sm">Reservar plaza</a>
+  </div>
+</header>
+
+<main class="legal">
+  <div class="wrap">
+
+    <div class="legal__head">
+      <h1 class="display">Política de cookies</h1>
+      <p class="legal__fecha">Última actualización · <span data-actualizado>24 de diciembre de 2026</span></p>
+    </div>
+
+    <div class="legal__body">
+
+      <h2>1. En corto</h2>
+      <p>
+        <b>Esta web no usa cookies.</b> Ni nuestras ni de terceros, ni de
+        publicidad, ni de seguimiento. Nadie te persigue desde aquí.
+      </p>
+      <p>
+        Lo único que guardamos en tu navegador son dos marcas técnicas, que
+        explicamos abajo. Ninguna sirve para identificarte ni sale de tu
+        dispositivo.
+      </p>
+
+      <h2>2. Qué guardamos exactamente</h2>
+      <table class="legal__tabla">
+        <thead>
+          <tr><th>Nombre</th><th>Para qué</th><th>Cuánto dura</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>gaman-intro</td>
+            <td>Recordar que ya has visto la animación de entrada, para no
+                repetírtela cada vez que cambias de página.</td>
+            <td>Se borra al cerrar la pestaña</td>
+          </tr>
+          <tr>
+            <td>gaman-cookies</td>
+            <td>Recordar tu respuesta al aviso de cookies, para no volver a
+                preguntártelo.</td>
+            <td>12 meses</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Las dos son almacenamiento técnico necesario para que la web se comporte
+        como esperas. La normativa no exige pedir permiso para ellas: justamente,
+        la segunda existe <i>para</i> respetar tu decisión.
+      </p>
+
+      <h2>3. Entonces, ¿por qué sale el aviso?</h2>
+      <p>
+        Porque preferimos preguntar antes de añadir nada. Tenemos intención de
+        incorporar una herramienta de medición para saber qué partes de la página
+        se leen y cuáles no. Ese día, la medición solo se activará para quien haya
+        dicho que sí.
+      </p>
+      <p>
+        Si pulsas <b>Solo lo necesario</b>, la web seguirá funcionando igual de
+        bien. No se activará ninguna medición ahora ni cuando la añadamos.
+      </p>
+
+      <h2>4. Un tercero al que sí llama la web</h2>
+      <p>
+        La tipografía de los textos se carga desde el servicio de fuentes de
+        Google. Esa petición no deja ninguna cookie en tu navegador, pero sí
+        transmite a Google tu dirección IP y datos básicos del navegador, como
+        ocurre con cualquier archivo que se pide a otro servidor.
+      </p>
+      <p>
+        No usamos ese servicio para identificarte ni para publicidad. Si quieres
+        evitarlo por completo, puedes bloquear ese dominio en tu navegador: la web
+        se verá con otra tipografía, pero funcionará igual.
+      </p>
+
+      <h2>5. Cambiar tu decisión</h2>
+      <p>
+        Puedes cambiarla cuando quieras desde el enlace
+        <b>Preferencias de cookies</b> que hay al pie de cualquier página, o
+        directamente aquí:
+      </p>
+      <p>
+        <a href="#" onclick="gamanCookies(); return false;">Volver a decidir sobre las cookies</a>
+      </p>
+      <p>
+        También puedes borrar o bloquear el almacenamiento desde la configuración
+        de tu navegador. Cada uno lo llama de una forma, normalmente dentro de
+        Privacidad y seguridad.
+      </p>
+
+      <h2>6. Si esto cambia</h2>
+      <p>
+        El día que añadamos una herramienta de medición o un píxel de publicidad,
+        actualizaremos esta página con su nombre, para qué sirve y cuánto dura,
+        antes de activarla. La fecha de arriba te dice cuándo se revisó por última
+        vez.
+      </p>
+
+      <h2>7. Más información</h2>
+      <p>
+        Qué hacemos con los datos que nos dejas en el formulario está en la
+        <a href="privacidad.html">política de privacidad</a>. Quién está detrás de
+        la web, en el <a href="aviso-legal.html">aviso legal</a>.
+      </p>
+
+      <a href="index.html" class="legal__volver">Volver a la página</a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span>© <span id="year">2026</span> GAMAN</span>
+    <nav class="foot__links">
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="cookies.html">Cookies</a>
+      <button type="button" onclick="gamanCookies()">Preferencias de cookies</button>
+    </nav>
+    <span class="foot__risk">Operar en los mercados financieros conlleva riesgo de pérdida. Nada en esta página es asesoramiento financiero ni garantiza resultados.</span>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="assets/js/cookies.js"></script>
+</body>
+</html>

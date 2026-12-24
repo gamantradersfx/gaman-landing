@@ -1,0 +1,61 @@
+# ============================================================
+#  GAMAN — configuracion de Netlify
+#  No hay que tocar nada aqui para publicar.
+# ============================================================
+
+[build]
+  # La web son archivos sueltos: no hay nada que construir.
+  publish = "."
+  command = ""
+
+# ---- cabeceras de seguridad, en todas las paginas ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # que nadie pueda meter la web dentro de un iframe suyo
+    X-Frame-Options = "SAMEORIGIN"
+    # que el navegador no adivine el tipo de archivo
+    X-Content-Type-Options = "nosniff"
+    # al salir a otra web, no mandamos la ruta completa
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # la web no pide camara, microfono ni ubicacion
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+# ---- imagenes y tipografias: cachean largo -----------------
+# No cambian casi nunca. Si cambiais una, renombradla.
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ---- estilos y codigo: siempre al dia ----------------------
+# Asi un cambio vuestro se ve al instante, sin que nadie
+# tenga que vaciar la cache del navegador.
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ---- lo que no debe verse desde fuera ----------------------
+# Las instrucciones internas y la configuracion del editor.
+[[redirects]]
+  from = "/LEEME.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404.html"
+  status = 404
+  force = true

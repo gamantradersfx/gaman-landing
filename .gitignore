@@ -1,0 +1,10 @@
+# basura del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# carpeta que crea la herramienta de Netlify
+.netlify/
+
+# dependencias, si algun dia hiciera falta alguna
+node_modules/

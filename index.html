@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAMAN — Preventa · Plan de acción de 30 días</title>
+<meta name="description" content="Treinta días, una tarea cada día y dos traders encima de tu operativa. Preventa abierta del plan de acción de GAMAN. Plazas limitadas.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="GAMAN — Plan de acción de 30 días">
+<meta property="og:description" content="No vas a aprender más cosas. Vas a dejar de hacer las que te cuestan dinero. Preventa abierta, plazas limitadas.">
+<meta property="og:image" content="assets/img/brand-hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fabb7" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="#596571" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#596571"/>
+      <stop offset="55%" stop-color="#aab4bf"/>
+      <stop offset="100%" stop-color="#f1f9ff"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ============ PANTALLA DE CARGA ============ -->
+<div class="intro" id="intro" role="dialog" aria-label="Introducción">
+  <div class="intro__bg" aria-hidden="true"></div>
+  <div class="intro__planeta" aria-hidden="true"><img src="assets/img/space-arc.webp" alt=""></div>
+  <div class="intro__luz" aria-hidden="true"></div>
+
+  <div class="intro__stage">
+    <div class="intro__nums">
+      <span class="intro__state" data-intro="estado">Posición abierta</span>
+      <b class="intro__amount display" data-intro="cifra">0 €</b>
+    </div>
+
+    <div class="intro__plot">
+      <svg viewBox="0 0 620 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="gUp" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#596571"/><stop offset="100%" stop-color="#f1f9ff"/>
+          </linearGradient>
+          <linearGradient id="gDown" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1f9ff"/><stop offset="100%" stop-color="#5a646e"/>
+          </linearGradient>
+        </defs>
+
+        <line class="intro__zero" x1="0" y1="150" x2="620" y2="150"/>
+        <g class="intro__stop" data-intro="stop">
+          <line x1="0" y1="266" x2="620" y2="266"/>
+          <text x="0" y="259">Stop loss</text>
+        </g>
+
+        <path data-intro="subida" class="intro__line intro__line--up" fill="none" stroke="url(#gUp)"/>
+        <path data-intro="caida"  class="intro__line intro__line--dn" fill="none" stroke="url(#gDown)"/>
+        <circle data-intro="punto" class="intro__dot" r="4.5" cx="0" cy="150"/>
+      </svg>
+    </div>
+
+    <div class="intro__end" data-intro="final" hidden>
+      <p class="intro__kicker">Una cuenta crece despacio. Se desploma de golpe.</p>
+      <button type="button" class="btn btn--primary btn--lg" data-intro="entrar">Deja de quemar tu dinero</button>
+    </div>
+  </div>
+
+  <p class="intro__legal">Ejemplo ilustrativo. No es una operación real ni una previsión.</p>
+  <button type="button" class="intro__skip" data-intro="saltar">Saltar</button>
+</div>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg__nebula"></div>
+  <div class="bg__grain"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner glass">
+    <a class="nav__brand" href="#top" aria-label="GAMAN">
+      <img src="assets/img/logo-gaman.png" alt="GAMAN">
+    </a>
+    <nav class="nav__links">
+      <a href="#problema">El problema</a>
+      <a href="#metodo">El método</a>
+      <a href="#estructura">Estructura</a>
+      <a href="#hermanos">Quiénes somos</a>
+    </nav>
+    <a href="#reserva" class="btn btn--sm btn--primary">Reservar plaza</a>
+    <span class="nav__prog" id="navProg" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__media" aria-hidden="true">
+    <img src="assets/img/space-arc.webp" alt="">
+  </div>
+  <div class="hero__net" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="pill reveal" data-d="0">
+      <span class="pill__dot"></span>
+      <span>Preventa abierta · Plazas limitadas</span>
+    </div>
+
+    <h1 class="display hero__title reveal" data-d="1">
+      <span class="l1">30 días</span>
+      <span class="l2">Un plan de acción</span>
+    </h1>
+
+    <p class="hero__desde reveal" data-d="2" data-desde>Desde 200 € al mes en 4 cuotas</p>
+
+    <p class="hero__sub reveal" data-d="3">
+      Un portátil, una hora buena del día y un sistema que sabes repetir. Eso es todo lo que
+      necesita esto para funcionar desde donde te dé la gana. Lo que falta es el sistema, y
+      <strong>dos traders encima de tu operativa</strong> mientras lo montas.
+    </p>
+
+    <div class="hero__cta reveal" data-d="3">
+      <a href="#reserva" class="btn btn--primary btn--lg">Reservar mi plaza</a>
+      <a href="#problema" class="btn btn--ghost btn--lg">Ver cómo funciona</a>
+    </div>
+
+    <div class="count glass reveal" data-d="4" id="count">
+      <div class="count__label">La preventa cierra en</div>
+      <div class="count__grid">
+        <div class="count__u"><b data-c="d">--</b><span>días</span></div>
+        <i></i>
+        <div class="count__u"><b data-c="h">--</b><span>horas</span></div>
+        <i></i>
+        <div class="count__u"><b data-c="m">--</b><span>min</span></div>
+        <i></i>
+        <div class="count__u"><b data-c="s">--</b><span>seg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__fade" aria-hidden="true"></div>
+</section>
+
+</div>
+
+<!-- ============ EL PROBLEMA ============ -->
+<section class="sec" id="problema">
+  <div class="wrap">
+    <header class="head">
+      <div class="eyebrow reveal">Seamos honestos</div>
+      <h2 class="display reveal">Sabes más que hace un año.<br>Tu cuenta no.</h2>
+      <p class="head__lead reveal">
+        No es falta de información. Información tienes de sobra: cursos a medias, un cuaderno
+        lleno de reglas y una carpeta de PDFs que no has vuelto a abrir. Entraste a esto por
+        tener tus horarios y poder trabajar desde donde quisieras, y lo que tienes es una
+        pantalla que te quita las noches. El problema no es lo que sabes. Es lo que haces
+        cuando se abre el mercado.
+      </p>
+    </header>
+
+    <div class="comp reveal" data-d="1">
+      <div class="comp__grid">
+        <div class="comp__h comp__h--a">
+          <span class="comp__hlbl">Donde estás hoy</span>
+        </div>
+        <div class="comp__h comp__h--b">
+          <span class="comp__hlbl">Donde quieres estar</span>
+        </div>
+
+        <div class="comp__a"><p>Trabajas 8 horas al día para otro. Si te quieres ir de viaje, tienes que pedir permiso.</p></div>
+        <div class="comp__b"><p>Trabajas una hora al día, para ti. Te vas de viaje cuando quieres y no se lo pides a nadie.</p></div>
+
+        <div class="comp__a"><p>No sabes por qué entras en una operación. Entras porque te lo pide el cuerpo.</p></div>
+        <div class="comp__b"><p>Sabes exactamente cuándo entrar y cuándo no. Lo tienes escrito antes de abrir el gráfico.</p></div>
+
+        <div class="comp__a"><p>Pierdes 3 veces seguidas, te enfadas y metes el doble. Te cargas la cuenta en una tarde.</p></div>
+        <div class="comp__b"><p>Pierdes 3 veces seguidas y no haces nada raro. Ya sabías que iba a pasar.</p></div>
+
+        <div class="comp__a"><p>Nadie te corrige. Llevas años repitiendo el mismo error sin enterarte.</p></div>
+        <div class="comp__b"><p>Dos traders miran lo que haces y te dicen qué estás haciendo mal.</p></div>
+
+        <div class="comp__a"><p>No duermes bien. Te levantas de noche a mirar el móvil.</p></div>
+        <div class="comp__b"><p>Apagas el ordenador y te olvidas hasta mañana. Duermes.</p></div>
+
+        <div class="comp__a"><p>Llevas años pagando cursos y sigues igual de perdido que el primer día.</p></div>
+        <div class="comp__b"><p>En 30 días sabes qué hacer cada mañana, sin dudar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EL MÉTODO ============ -->
+<section class="sec" id="metodo">
+  <div class="wrap">
+    <header class="head">
+      <div class="eyebrow reveal">Qué hacemos distinto</div>
+      <h2 class="display reveal">No se estudia.<br>Se ejecuta.</h2>
+      <p class="head__lead reveal">
+        Esto no es un curso que terminas. Es un plan de acción de treinta días: cada día sabes
+        qué tienes que hacer, lo haces, y alguien lo revisa. Se trabajan dos cosas a la vez,
+        porque por separado no sirven para nada.
+      </p>
+    </header>
+
+    <div class="duo duo--method">
+      <article class="tile glass lift reveal" data-d="0">
+        <span class="tile__ix">Cara A</span>
+        <div class="tile__glyph">
+          <svg viewBox="0 0 48 32" fill="none" stroke="url(#gLine)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 27 L11 21 L18 24 L27 13 L34 16 L46 4"/>
+            <circle cx="34" cy="16" r="5.5" stroke-width="1.3"/>
+            <path d="M34 8.5 V11 M34 21 V23.5 M26.5 16 H29 M39 16 H41.5" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <h3 class="strong">La técnica</h3>
+        <p>El sistema, la ejecución y la gestión del riesgo. Lo que haces delante del gráfico, sin adornos y sin veinte indicadores encima. Reglas concretas que se pueden repetir un lunes a las nueve de la mañana.</p>
+      </article>
+
+      <article class="tile glass lift reveal" data-d="1">
+        <span class="tile__ix">Cara B</span>
+        <div class="tile__glyph">
+          <svg viewBox="0 0 48 32" fill="none" stroke="url(#gLine)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 30 V25 C30 22 32 21 34 20 C38.5 18 41 14.5 41 10.5 A9.5 9.5 0 0 0 22.5 7.5 L19 13 L22.5 14.5 V19 H26"/>
+            <circle cx="31.5" cy="11" r="3.4" stroke-width="1.3"/>
+            <path d="M12 30 V18 M7 30 V22 M17 30 V14" stroke-width="1.4" opacity=".55"/>
+          </svg>
+        </div>
+        <h3 class="strong">La identidad</h3>
+        <p>No psicología de manual. Quién tienes que ser para sostener un sistema cuando lleva tres pérdidas seguidas. Esto es lo que casi nadie enseña y lo que decide si dentro de un año sigues operando.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="sec sec--steps" id="pasos">
+  <div class="steps__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="head">
+      <div class="eyebrow reveal">Cómo funciona</div>
+      <h2 class="display reveal">Tres frentes<br>a la vez</h2>
+      <p class="head__lead reveal" data-d="1">Las tres cosas corren en paralelo desde el primer día. No son tres fases que vas desbloqueando: cada semana tienes material que ver, una sesión contigo y una sala donde operar acompañado.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step reveal" data-d="0">
+        <div class="step__card glass lift chart-anim">
+          <span class="step__n display">01</span>
+          <h3 class="strong">Las clases grabadas</h3>
+          <p>La parte técnica, explicada una sola vez y bien. Son vídeos cortos que ves cuando puedas y vuelves a ver las veces que haga falta. Aquí está el qué miras, cuándo entras y cuándo te apartas.</p>
+          <div class="viz viz--mods" aria-hidden="true">
+            <span class="viz__tag">Material</span>
+            <i style="--i:0;--k:1.00"></i>
+            <i style="--i:1;--k:0.82"></i>
+            <i style="--i:2;--k:0.94"></i>
+            <i style="--i:3;--k:0.61"></i>
+          </div>
+        </div>
+      </li>
+
+      <li class="step reveal" data-d="1">
+        <div class="step__card glass lift chart-anim">
+          <span class="step__n display">02</span>
+          <h3 class="strong">Las sesiones 2&nbsp;a&nbsp;1</h3>
+          <p>Te sientas con los dos hermanos a la vez. Tú compartes pantalla, ellos miran tus operaciones reales y te dicen dónde te estás saliendo del plan. Uno mira la técnica y el otro mira cómo decides.</p>
+          <div class="viz viz--dual" aria-hidden="true">
+            <span class="viz__tag">Revisión</span>
+            <svg viewBox="0 0 200 62">
+              <rect class="zone" x="104" y="4" width="34" height="54" rx="3"
+                    fill="rgba(241,249,255,.055)" stroke="rgba(241,249,255,.16)" stroke-width=".6"/>
+              <path d="M0 48 L24 44 L48 50 L72 38 L96 42 L120 24 L144 30 L168 18 L200 22"
+                    stroke="url(#gLine)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+              <g class="pin">
+                <line x1="121" y1="6" x2="121" y2="22" stroke="rgba(241,249,255,.4)" stroke-width=".8" stroke-dasharray="2 2"/>
+                <circle cx="121" cy="5" r="2.4" fill="#f1f9ff"/>
+              </g>
+              <g class="pin pin--b">
+                <line x1="121" y1="26" x2="121" y2="58" stroke="rgba(241,249,255,.4)" stroke-width=".8" stroke-dasharray="2 2"/>
+                <circle cx="121" cy="59" r="2.4" fill="#9fabb7"/>
+              </g>
+              <circle class="ring" cx="120" cy="24" r="3.2" fill="none" stroke="#f1f9ff" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+      </li>
+
+      <li class="step reveal" data-d="2">
+        <div class="step__card glass lift chart-anim">
+          <span class="step__n display">03</span>
+          <h3 class="strong">La sala grupal</h3>
+          <p>Un directo con todo el grupo delante del mercado abierto. Se opera, se comenta en voz alta por qué se hace cada cosa y se pregunta en el momento. Vas a ver cómo piensa alguien que lleva seis años en esto.</p>
+          <div class="viz viz--live" aria-hidden="true">
+            <span class="viz__tag">En directo</span>
+            <i style="--i:0;--h:0.46"></i><i style="--i:1;--h:0.72"></i><i style="--i:2;--h:0.34"></i>
+            <i style="--i:3;--h:0.88"></i><i style="--i:4;--h:0.52"></i><i style="--i:5;--h:0.66"></i>
+            <i style="--i:6;--h:0.30"></i><i style="--i:7;--h:0.78"></i><i style="--i:8;--h:0.44"></i>
+            <i style="--i:9;--h:0.60"></i><i style="--i:10;--h:0.36"></i><i style="--i:11;--h:0.70"></i>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ESTRUCTURA ============ -->
+<section class="sec sec--split" id="estructura">
+  <div class="wrap split">
+    <div class="split__media reveal">
+      <img src="assets/img/space-limb.webp" alt="">
+
+      <div class="live glass float" id="live">
+        <div class="live__bar">
+          <span class="live__sym">Sesión en curso</span>
+          <span class="live__now">
+            <b class="live__px" data-live="px">—</b>
+            <i class="live__chg" data-live="chg">—</i>
+          </span>
+        </div>
+        <div class="live__plot">
+          <svg viewBox="0 0 340 132" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(241,249,255,.07)" stroke-width="1">
+              <line x1="0" y1="33" x2="340" y2="33"/>
+              <line x1="0" y1="66" x2="340" y2="66"/>
+              <line x1="0" y1="99" x2="340" y2="99"/>
+            </g>
+            <path data-live="area" fill="url(#gArea)" d=""/>
+            <path data-live="line" fill="none" stroke="url(#gLine)" stroke-width="1.5"
+                  stroke-linejoin="round" stroke-linecap="round" d=""/>
+            <circle class="live__halo" data-live="halo" cx="0" cy="0" r="3.4"/>
+            <circle class="live__dot" data-live="dot" cx="0" cy="0"/>
+          </svg>
+        </div>
+        <div class="live__foot">
+          <span>Gráfico ilustrativo</span>
+          <span>No es una señal</span>
+        </div>
+      </div>
+
+      <div class="split__badge glass">
+        <b class="display" data-countup="30">0</b>
+        <span>días de<br>plan dirigido</span>
+      </div>
+    </div>
+
+    <div class="split__text">
+      <div class="eyebrow reveal">Estructura</div>
+      <h2 class="display reveal">Empiezas listo.<br>Terminas listo.</h2>
+
+      <ol class="phases">
+        <li class="phase reveal" data-d="0">
+          <div class="phase__top">
+            <span class="phase__when">La semana de antes</span>
+            <span class="tag">Incluida</span>
+          </div>
+          <h3 class="strong">Llegas preparado al día 1</h3>
+          <p>Si vienes de cero, esta semana es para dejarlo todo listo: instalar la plataforma, configurar los gráficos y entender las cuatro palabras que vamos a usar a diario. Así el primer día ya puedes trabajar en lugar de perderlo peleándote con un programa. Si ya tienes esto montado, te la saltas.</p>
+        </li>
+        <li class="phase phase--main reveal" data-d="1">
+          <div class="phase__top">
+            <span class="phase__when">Del día 1 al 30</span>
+            <span class="tag tag--hot">El plan</span>
+          </div>
+          <h3 class="strong">Cada día sabes qué te toca hacer</h3>
+          <p>Abres el plan y tienes la tarea del día: qué vídeo ver, qué mirar en el gráfico y qué anotar después de operar. Durante el mes tienes tus sesiones 2 a 1 para que revisen lo que estás haciendo y la sala en directo para operar acompañado. No hay un día en el que te quedes sin saber por dónde seguir.</p>
+        </li>
+        <li class="phase reveal" data-d="2">
+          <div class="phase__top">
+            <span class="phase__when">La semana de después</span>
+            <span class="tag">Incluida</span>
+          </div>
+          <h3 class="strong">Si no te ves, te quedas</h3>
+          <p>Terminas los treinta días y decides tú. Si todavía no te sientes con criterio para operar solo, sigues una semana más con el mismo acceso y el mismo acompañamiento. No cuesta más y no hay que pedirlo dos veces: lo dices y ya está.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVA ============ -->
+<!-- ============ DE LA MANO CONTIGO ============ -->
+<section class="sec" id="hermanos">
+  <div class="wrap">
+    <header class="head">
+      <div class="eyebrow reveal">Quiénes somos</div>
+      <h2 class="display reveal">De la mano<br>contigo</h2>
+      <p class="head__lead reveal" data-d="1">
+        Somos dos hermanos. Llevamos seis años operando juntos, delante de los mismos gráficos
+        y discutiendo las mismas entradas. No somos una marca con un equipo detrás: cuando
+        reservas una plaza, los que se sientan contigo somos nosotros dos.
+      </p>
+    </header>
+
+    <div class="bros">
+      <figure class="bro reveal" data-d="0">
+        <div class="bro__ph"><img src="assets/img/damian.webp" alt="Damián" loading="lazy"></div>
+        <figcaption class="bro__id">
+          <b class="display">Damián</b>
+          <span>Técnica y ejecución</span>
+        </figcaption>
+      </figure>
+      <figure class="bro reveal" data-d="1">
+        <div class="bro__ph"><img class="bro__ph--mas" src="assets/img/adrian.webp" alt="Adrián" loading="lazy"></div>
+        <figcaption class="bro__id">
+          <b class="display">Adrián</b>
+          <span>Identidad y decisión</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="product" id="reserva">
+  <div class="product__moon" aria-hidden="true">
+    <img src="assets/img/space-moon.webp" alt="">
+  </div>
+
+  <div class="wrap">
+    <header class="head">
+      <div class="eyebrow reveal">Preventa</div>
+      <h2 class="display reveal">Reserva tu plaza</h2>
+      <p class="head__lead reveal">
+        El acompañamiento es 2 a 1. Eso limita el grupo por pura aritmética: no podemos
+        sentarnos con doscientas personas. Las plazas se asignan por orden de reserva.
+      </p>
+    </header>
+
+    <div class="pack glass reveal chart-anim">
+      <div class="pack__curve" aria-hidden="true">
+        <svg viewBox="0 0 600 120" preserveAspectRatio="none">
+          <path class="area" d="M0 110 L60 96 L120 102 L180 82 L240 88 L300 64 L360 70 L420 46 L480 52 L540 26 L600 32 L600 120 L0 120 Z" fill="url(#gArea)"/>
+          <path class="draw" d="M0 110 L60 96 L120 102 L180 82 L240 88 L300 64 L360 70 L420 46 L480 52 L540 26 L600 32"
+                stroke="rgba(241,249,255,.26)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="pack__ribbon">Preventa · Edición <span data-edicion>I</span></div>
+
+      <header class="pack__head">
+        <div class="pack__id">
+          <h3 class="display">Plan de acción</h3>
+          <p>Treinta días dirigidos · Arranca el <span data-inicio>[FECHA]</span></p>
+        </div>
+        <div class="pack__price">
+          <span class="pack__now display" data-pago="cifra">800 €</span>
+          <span class="pack__note" data-pago="nota">Pago único · Las dos semanas extra ya están dentro</span>
+        </div>
+      </header>
+
+      <div class="pago">
+        <div class="pago__top">
+          <span class="pago__lbl">Cómo lo pagas</span>
+          <span class="pago__tot">Son <b>800 €</b> en las tres opciones. Sin intereses ni recargo.</span>
+        </div>
+        <div class="pago__ctrl">
+          <input type="range" class="pago__rango" min="0" max="2" step="1" value="0"
+                 aria-label="Forma de pago" data-pago="rango">
+          <div class="pago__marcas" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="pago__ops" aria-hidden="true">
+          <span class="is-on">Pago único</span>
+          <span>2 plazos</span>
+          <span>4 plazos</span>
+        </div>
+      </div>
+
+      <ul class="goods">
+        <li class="good">
+          <span class="good__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#gLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="15" rx="2.5"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/>
+            </svg>
+          </span>
+          <b>Semana previa</b>
+          <span>Llegas al día 1 con todo montado. Si ya operas, te la saltas.</span>
+        </li>
+        <li class="good good--hot">
+          <span class="good__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#gLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5"/><path d="M12 12V5.5M12 12l5 3.4"/><path d="M16.5 2.5v4.5h4.5"/>
+            </svg>
+          </span>
+          <b>30 días dirigidos</b>
+          <span>Cada mañana sabes exactamente qué te toca hacer.</span>
+        </li>
+        <li class="good">
+          <span class="good__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#gLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="M10 9l4.5 2.5L10 14V9Z"/><path d="M8 21h8"/>
+            </svg>
+          </span>
+          <b>Clases grabadas</b>
+          <span>La técnica entera, para verla cuando puedas y repetirla.</span>
+        </li>
+        <li class="good good--hot">
+          <span class="good__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#gLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/>
+              <path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M15 14.8c3 .2 5 2.3 5 5.2"/>
+            </svg>
+          </span>
+          <b>Sesiones 2 a 1</b>
+          <span>Los dos hermanos mirando tu operativa, no un moderador.</span>
+        </li>
+        <li class="good">
+          <span class="good__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#gLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M6.5 14.5v-3M10 14.5v-6M13.5 14.5v-4M17 14.5v-7"/>
+            </svg>
+          </span>
+          <b>Sala en directo</b>
+          <span>Operar acompañado y preguntar en el momento.</span>
+        </li>
+        <li class="good">
+          <span class="good__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#gLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5l8 3.5v6c0 5-3.4 8.4-8 9.5-4.6-1.1-8-4.5-8-9.5v-6l8-3.5Z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/>
+            </svg>
+          </span>
+          <b>Semana extra</b>
+          <span>Si al acabar no te ves, sigues una semana más. Sin pagar.</span>
+        </li>
+        <li class="good good--bonus">
+          <span class="good__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#gLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="8" width="19" height="13" rx="2"/><path d="M2.5 12.5h19M12 8v13"/>
+              <path d="M12 8S10.4 3 7.8 3a2.4 2.4 0 0 0 0 5H12Zm0 0s1.6-5 4.2-5a2.4 2.4 0 0 1 0 5H12Z"/>
+            </svg>
+          </span>
+          <span class="good__flag">Por reservar ahora</span>
+          <b>Un mes de acompañamiento al terminar</b>
+          <span>Cuando acaben los 30 días no te soltamos: sigues un mes entero con nosotros, sin pagar nada más. Solo para quien reserva ahora, en preventa.</span>
+        </li>
+      </ul>
+
+      <details class="acceso">
+        <summary>
+          <span class="acceso__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>
+            </svg>
+          </span>
+          <span class="acceso__tit">Control de acceso</span>
+          <span class="acceso__mas" aria-hidden="true"></span>
+        </summary>
+        <div class="acceso__cuerpo">
+          <p>Antes de entrar tienes una llamada corta de diagnóstico con nosotros, para ver si eres apto.</p>
+          <p>Si quieres dinero para ya, si quieres saltarte el proceso o si piensas que esto es dinero fácil, <b>esto no es para ti</b>. Nos reservamos el derecho de admisión.</p>
+        </div>
+      </details>
+
+      <form class="booking" id="form" novalidate
+            name="reserva" method="POST" data-netlify="true"
+            data-netlify-honeypot="empresa">
+        <!-- Netlify necesita este campo para reconocer el envio -->
+        <input type="hidden" name="form-name" value="reserva">
+        <!-- trampa para robots: invisible y sin foco, quien la rellena es un bot -->
+        <p class="trampa" aria-hidden="true">
+          <label>No rellenes esto <input name="empresa" tabindex="-1" autocomplete="off"></label>
+        </p>
+        <div class="booking__fields">
+          <label class="field">
+            <span>Nombre</span>
+            <input type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="tu@email.com">
+          </label>
+          <label class="field">
+            <span>Móvil</span>
+            <input type="tel" name="movil" required autocomplete="tel"
+                   inputmode="tel" pattern="[0-9+()\s.-]{9,}" placeholder="600 000 000">
+          </label>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="consentimiento" required>
+          <span class="consent__box" aria-hidden="true"></span>
+          <span class="consent__txt">Acepto que GAMAN me llame y me escriba para gestionar mi reserva
+            y para enviarme información sobre el plan de acción. He leído la
+            <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--lg booking__go">Reservar mi plaza</button>
+
+        <p class="booking__legal">
+          Reservar no es pagar. Te escribimos para confirmar la plaza y darte los siguientes pasos.
+          Quedan <b data-plazas>[N]</b> plazas en esta edición.
+        </p>
+        <p class="form__ok" id="formOk" hidden>Reserva recibida. Te escribimos en breve.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACOMPAÑAMIENTO CONTINUO ============ -->
+<section class="sec sec--after" id="acompanamiento">
+  <div class="wrap">
+    <div class="after">
+      <div class="after__text">
+        <div class="eyebrow reveal">Cuando acaben los 30 días</div>
+        <h2 class="display reveal">No te soltamos<br>la mano de golpe</h2>
+        <p class="head__lead reveal" data-d="1">
+          Quedarte solo delante del gráfico es la parte que tumba a la mayoría: no falla el
+          sistema, falla sostenerlo sin nadie al lado. Reservando ahora el primer mes ya lo
+          tienes incluido. A partir de ahí sigues con una cuota mensual y eliges cuánto.
+        </p>
+        <ul class="perks reveal" data-d="2">
+          <li>Tus sesiones de revisión siguen en calendario</li>
+          <li>Sigues entrando a la sala en directo</li>
+          <li>Lo cancelas cuando ya no lo necesites</li>
+        </ul>
+      </div>
+
+      <div class="plans">
+        <article class="plan glass lift reveal" data-d="0">
+          <span class="plan__t">3 meses</span>
+          <b class="plan__n display">03</b>
+          <p>Para cerrar lo aprendido y coger ritmo propio.</p>
+        </article>
+        <article class="plan plan--best glass lift reveal" data-d="1">
+          <span class="plan__flag">El que más se elige</span>
+          <span class="plan__t">6 meses</span>
+          <b class="plan__n display">06</b>
+          <p>Tiempo suficiente para pasar por rachas malas acompañado.</p>
+        </article>
+        <article class="plan glass lift reveal" data-d="2">
+          <span class="plan__t">12 meses</span>
+          <b class="plan__n display">12</b>
+          <p>Un año entero con los dos encima de tu operativa.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTRATEGIA DE SCALPING ============ -->
+<section class="sec sec--scalp" id="scalping">
+  <div class="wrap">
+    <div class="scalp glass reveal chart-anim">
+      <div class="scalp__viz">
+        <img src="assets/img/scalping-caja.webp" alt="Caja del sistema de scalping GAMAN" loading="lazy" decoding="async" width="1254" height="1254">
+      </div>
+
+      <div class="scalp__text">
+        <div class="eyebrow reveal">Producto aparte</div>
+        <h2 class="display reveal">Estrategia de<br>Scalping GAMAN</h2>
+        <p class="reveal" data-d="1">
+          Corto, denso y sin una sola palabra de relleno. Es la estrategia con la que operamos
+          nosotros, explicada entera: qué se mira, dónde se entra, dónde se sale y en qué momentos
+          del día no se toca el ratón.
+        </p>
+        <ul class="perks reveal" data-d="2">
+          <li>Se vende por separado, no hace falta el plan</li>
+          <li>Puramente técnico, directo al grano</li>
+          <li>Lo ves en una tarde y lo aplicas al día siguiente</li>
+        </ul>
+        <a href="#reserva" class="btn btn--ghost reveal" data-d="3">Avísame cuando salga</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="eyebrow reveal">Lo que nos preguntan</div>
+    <div class="faq reveal">
+      <details>
+        <summary>Llevo años en esto y no he conseguido nada. ¿Por qué esto sí?<i></i></summary>
+        <p>Porque aquí no te damos más información, te quitamos horas de teoría y te ponemos a ejecutar con alguien mirando. Si tu problema fuera falta de contenido, ya lo habrías resuelto gratis en YouTube.</p>
+      </details>
+      <details>
+        <summary>¿Necesito experiencia previa?<i></i></summary>
+        <p>No. Para eso está la semana previa de preparación, incluida en el precio. Si ya operas, te la saltas y empiezas directamente el día 1.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo necesito al día?<i></i></summary>
+        <p>Está pensado para compaginarse con un trabajo. Hay una tarea diaria concreta y sesiones en directo marcadas en calendario con antelación, para que puedas organizarte.</p>
+      </details>
+      <details>
+        <summary>¿Y si a los 30 días no me veo preparado?<i></i></summary>
+        <p>Tienes una semana extra de consolidación incluida. No hay que pedirla ni negociarla: está dentro del precio desde el primer día.</p>
+      </details>
+      <details>
+        <summary>¿Esto son señales de entrada?<i></i></summary>
+        <p>No. No vas a copiar las operaciones de nadie. Vas a salir sabiendo por qué entras, cuánto arriesgas y, sobre todo, cuándo no se opera.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="final">
+  <div class="final__art reveal">
+    <img src="assets/img/brand-hero.jpg" alt="GAMAN">
+  </div>
+  <div class="wrap final__inner">
+    <p class="final__line reveal">
+      Dentro de treinta días el mercado seguirá abierto y tú seguirás delante.<br>
+      La única pregunta es si para entonces sabrás lo que estás haciendo.
+    </p>
+    <a href="#reserva" class="btn btn--primary btn--lg reveal" data-d="1">Reservar mi plaza</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span>© <span id="year">2026</span> GAMAN</span>
+    <nav class="foot__links">
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="cookies.html">Cookies</a>
+      <button type="button" onclick="gamanCookies()">Preferencias de cookies</button>
+    </nav>
+    <span class="foot__risk">Operar en los mercados financieros conlleva riesgo de pérdida. Nada en esta página es asesoramiento financiero ni garantiza resultados.</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cookies.js"></script>
+</body>
+</html>
