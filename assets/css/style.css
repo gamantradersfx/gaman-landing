@@ -1667,3 +1667,58 @@ html.intro-on, body.intro-on{overflow:hidden}
   .vsl__frame,.vsl__play,.vsl__glow,.vsl__lbl{transition:none}
   .vsl__frame:hover{transform:none}
 }
+
+/* ---- la miniatura del VSL -------------------------------------------- */
+.vsl__img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  transition:transform .6s var(--ease),opacity .45s var(--ease)}
+.vsl__frame:hover .vsl__img{transform:scale(1.025)}
+/* el resplandor pasa a ser un velo oscuro: la foto es clara en el centro
+   y el boton se perdia encima */
+.vsl__glow{background:
+  radial-gradient(58% 62% at 50% 47%,rgba(0,0,0,.52),transparent 72%),
+  linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.1) 40%,rgba(0,0,0,.6))}
+/* la marca de fondo sobraba: ya esta la foto */
+.vsl__mark{display:none}
+.vsl__lbl{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+
+/* ---- el boton de play: un solo movimiento ----------------------------
+   Antes el centrado iba en `translate` y el crecer en `transform`, asi que
+   al pasar el raton cambiaban los dos a la vez y daba un tiron. Ahora todo
+   va en `transform`, que es lo unico que se anima. */
+.vsl__play{translate:none;transform:translate(-50%,-50%);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.vsl__frame:hover .vsl__play{left:50%;top:50%;translate:none;
+  transform:translate(-50%,-50%) scale(1.07)}
+.vsl__frame:active .vsl__play{transform:translate(-50%,-50%) scale(1.02);
+  transition-duration:.12s}
+
+/* ---- el play, de cristal ---------------------------------------------
+   Cuadrado de esquinas redondeadas y casi transparente, para no tapar la
+   miniatura. Lo que lo hace visible es el desenfoque de lo que tiene
+   detras y el borde claro, no un relleno solido. */
+.vsl__play{width:76px;height:76px;border-radius:var(--r-m);
+  background:rgba(241,249,255,.10);
+  -webkit-backdrop-filter:saturate(150%) blur(14px);
+  backdrop-filter:saturate(150%) blur(14px);
+  border:1px solid rgba(241,249,255,.34);
+  color:rgba(241,249,255,.95);
+  box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(241,249,255,.2);
+  transition:transform .45s var(--ease),background .45s var(--ease),
+             border-color .45s var(--ease),box-shadow .45s var(--ease)}
+.vsl__play svg{width:26px;height:26px;margin-left:3px;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+
+.vsl__frame:hover .vsl__play{background:rgba(241,249,255,.17);
+  border-color:rgba(241,249,255,.55);
+  box-shadow:0 14px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(241,249,255,.3)}
+
+/* sin el circulo blanco, el velo oscuro del centro puede ser mas suave */
+.vsl__glow{background:
+  radial-gradient(56% 60% at 50% 47%,rgba(0,0,0,.34),transparent 74%),
+  linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.06) 42%,rgba(0,0,0,.56))}
+
+@media (max-width:620px){
+  .vsl__play{width:62px;height:62px;border-radius:var(--r-s)}
+  .vsl__play svg{width:22px;height:22px}
+}

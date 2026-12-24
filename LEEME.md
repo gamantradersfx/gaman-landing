@@ -85,6 +85,11 @@ de YouTube. Si en `https://youtu.be/gzN_ECR3gik`, el identificador es
 
 Dejandolo vacio (`""`) el video desaparece de la portada.
 
+La miniatura es `assets/img/vsl-portada.webp`. Para cambiarla, sustituid ese
+archivo por otro de la misma proporcion (16:9) y cambiadle el nombre, porque
+las imagenes cachean un ano: si conserva el nombre, quien ya entro seguira
+viendo la vieja.
+
 **YouTube no carga hasta que alguien pulsa play.** Hasta entonces solo se ve
 un marco nuestro y Google no recibe nada. Esto se hizo asi por dos motivos:
 la portada abre rapido, y quien solo pasa por la web no recibe cookies de
