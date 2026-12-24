@@ -76,6 +76,30 @@ robots: esta fuera de pantalla y una persona no puede verlo ni rellenarlo,
 asi que si llega con algo dentro, Netlify descarta ese envio como spam. No lo
 quites.
 
+## Publicar cambios
+
+La carpeta es un repositorio de git conectado a Netlify. Cada vez que subes
+un cambio, Netlify lo publica solo en menos de un minuto. No hay que
+arrastrar nada.
+
+Despues de tocar cualquier archivo, desde esta carpeta:
+
+```
+git add -A
+git commit -m "lo que has cambiado"
+git push
+```
+
+Y ya esta. En Netlify, en **Deploys**, se ve la publicacion en marcha.
+
+`netlify.toml` lleva la configuracion: cabeceras de seguridad, cuanto tiempo
+cachea cada cosa y que las imagenes duren un ano en cache mientras que los
+estilos y el codigo se refrescan siempre. Si cambiais una imagen, cambiadle
+el nombre, o los visitantes de siempre seguiran viendo la vieja.
+
+`404.html` es la pagina que sale cuando alguien entra a una direccion que no
+existe. Netlify la usa sola.
+
 ## Paginas legales
 
 Hay tres, enlazadas desde el pie de todas las paginas:
